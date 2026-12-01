@@ -1,0 +1,88 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>CINEMAP — кино начинается здесь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="brand-accent">MAP</span></span></a>
+    <nav><a href="#movies">Фильмы</a><a href="#sessions">Сеансы</a><a href="#about">О проекте</a></nav>
+    <div class="top-actions"><span id="userBadge" class="user-badge hidden"></span><button class="btn btn-outline" id="authOpen">Войти</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ТВОЙ КИНОМИР</div>
+        <h1>Большие истории.<br><span>Большой экран.</span></h1>
+        <p>Выбирай фильм, находи удобный сеанс и бронируй любимые места — всё в одном пространстве.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#movies">Смотреть афишу <span>↗</span></a><a class="text-link" href="#sessions">Расписание сеансов <span>→</span></a></div>
+        <div class="hero-meta"><div><strong id="movieCount">—</strong><small>фильмов в афише</small></div><i></i><div><strong>24/7</strong><small>онлайн-бронирование</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="poster-stack stack-back"><div class="poster-label">CINEMA<br>EXPERIENCE</div></div>
+        <div class="poster-stack stack-front"><div class="poster-glow"></div><div class="poster-caption"><span>FEATURED</span><strong>ТВОЯ СЛЕДУЮЩАЯ<br>ИСТОРИЯ ЖДЁТ</strong></div></div>
+        <div class="floating-chip"><span class="chip-icon">✦</span><span><b>Твой вечер</b><small>начинается здесь</small></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="movies">
+      <div class="section-heading"><div><div class="eyebrow">ВЫБИРАЙ И СМОТРИ</div><h2>Сейчас в кино</h2></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти фильм..."></div></div>
+      <div id="movieGrid" class="movie-grid"><div class="loading">Загружаем афишу…</div></div>
+      <div id="emptyMovies" class="empty hidden">Фильмы не найдены. Попробуй изменить запрос.</div>
+    </section>
+
+    <section class="section sessions-section" id="sessions">
+      <div class="section-heading"><div><div class="eyebrow">ПЛАНИРУЙ СВОЙ ВЕЧЕР</div><h2>Ближайшие сеансы</h2></div><span class="section-note">Выбери сеанс и забронируй место</span></div>
+      <div id="sessionList" class="session-list"><div class="loading">Загружаем расписание…</div></div>
+    </section>
+
+    <section class="admin-panel hidden" id="adminPanel">
+      <div class="section-heading"><div><div class="eyebrow">ТОЛЬКО ДЛЯ ADMIN</div><h2>Панель управления</h2></div><button class="btn btn-outline" id="adminRefresh">Обновить данные</button></div>
+      <div class="admin-stats" id="adminStats"><div class="admin-stat">Загрузка статистики…</div></div>
+      <div class="admin-columns">
+        <div class="admin-box"><h3>Добавить фильм</h3><form id="adminMovieForm" class="admin-form"><input name="title" placeholder="Название фильма" required maxlength="200"><textarea name="description" placeholder="Описание"></textarea><div class="admin-form-row"><input name="duration" type="number" min="1" placeholder="Длительность, мин." required><input name="ageRating" placeholder="Возрастной рейтинг" required></div><input name="posterUrl" type="url" placeholder="Ссылка на постер (необязательно)"><button class="btn btn-primary" type="submit">Добавить фильм</button></form><div id="adminMovieList" class="admin-list"></div></div>
+        <div class="admin-box"><h3>Добавить кинозал</h3><form id="adminHallForm" class="admin-form"><input name="name" placeholder="Название зала" required><input name="capacity" type="number" min="1" placeholder="Количество мест" required><button class="btn btn-primary" type="submit">Добавить зал</button></form><div id="adminHallList" class="admin-list"></div></div>
+        <div class="admin-box"><h3>Создать сеанс</h3><form id="adminSessionForm" class="admin-form"><select name="movieId" id="adminMovieSelect" required><option value="">Выбери фильм</option></select><select name="hallId" id="adminHallSelect" required><option value="">Выбери зал</option></select><label>Дата и время<input name="startsAt" type="datetime-local" required></label><input name="price" type="number" min="1" step="0.01" placeholder="Цена билета, ₸" required><button class="btn btn-primary" type="submit">Создать сеанс</button></form></div>
+        <div class="admin-box"><h3>Последние бронирования</h3><div id="adminBookingList" class="admin-list">Нажми «Обновить данные».</div></div>
+      </div>
+      <p class="admin-message" id="adminMessage" role="status"></p>
+    </section>
+
+    <section class="bottom-banner" id="about"><div><div class="eyebrow">CINEMAP REST API</div><h2>Технологии за кулисами кино</h2><p>Учебный проект: Node.js · Express · Prisma ORM · PostgreSQL · JWT</p></div><div class="banner-orb">C<span>+</span></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="brand-accent">MAP</span></span></a><span>© 2026 CINEMAP. Учебный проект PM4.</span><a href="/api/health" target="_blank">Статус API ↗</a></footer>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="auth"></div><div class="modal-card">
+      <button class="modal-close" data-close="auth">×</button>
+      <div class="eyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</div><h2 id="authTitle">Войти в CINEMAP</h2>
+      <div class="auth-tabs"><button class="active" data-mode="login">Вход</button><button data-mode="register">Регистрация</button></div>
+      <form id="authForm"><label id="nameField" class="hidden">Имя<input name="name" minlength="2" placeholder="Как к тебе обращаться"></label><label>Email<input name="email" type="email" required placeholder="name@example.com"></label><label>Пароль<input name="password" type="password" required minlength="8" placeholder="Не менее 8 символов"></label><button class="btn btn-primary full" type="submit" id="authSubmit">Войти</button></form>
+      <p class="form-message" id="authMessage"></p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="booking"></div><div class="modal-card booking-card">
+      <button class="modal-close" data-close="booking">×</button><div class="eyebrow">БРОНИРОВАНИЕ</div><h2 id="bookingTitle">Выбери место</h2><p class="modal-subtitle" id="bookingSubtitle"></p>
+      <div class="screen-line">Э К Р А Н</div><div class="seat-grid" id="seatGrid"></div>
+      <div class="seat-legend"><span><i class="seat free"></i> Свободно</span><span><i class="seat selected"></i> Выбрано</span><span><i class="seat occupied"></i> Занято</span></div>
+      <div class="booking-bottom"><span id="selectedSeatLabel">Место не выбрано</span><button class="btn btn-primary" id="confirmBooking" disabled>Забронировать</button></div>
+      <p class="form-message" id="bookingMessage"></p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

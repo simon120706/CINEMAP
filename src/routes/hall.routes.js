@@ -1,0 +1,12 @@
+import { Router } from "express";
+import * as c from "../controllers/hall.controller.js";
+import { requireAuth, requireRole } from "../middleware/auth.middleware.js";
+import { validate } from "../middleware/validate.middleware.js";
+import { hallSchema } from "../schemas/index.js";
+const router = Router();
+router.get("/", c.listHalls);
+router.get("/:id", c.getHall);
+router.post("/", requireAuth, requireRole("ADMIN"), validate(hallSchema), c.createHall);
+router.patch("/:id", requireAuth, requireRole("ADMIN"), c.updateHall);
+router.delete("/:id", requireAuth, requireRole("ADMIN"), c.deleteHall);
+export default router;

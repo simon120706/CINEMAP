@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(USER)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Movie {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  duration    Int
+  ageRating   String
+  posterUrl   String?
+  sessions    Session[]
+  createdAt   DateTime  @default(now())
+}
+
+model Hall {
+  id       Int       @id @default(autoincrement())
+  name     String
+  capacity Int
+  sessions Session[]
+}
+
+model Session {
+  id        Int       @id @default(autoincrement())
+  movieId   Int
+  hallId    Int
+  startsAt  DateTime
+  price     Decimal   @db.Decimal(10, 2)
+  movie     Movie     @relation(fields: [movieId], references: [id], onDelete: Restrict)
+  hall      Hall      @relation(fields: [hallId], references: [id], onDelete: Restrict)
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  sessionId Int
+  row       Int
+  seat      Int
+  status    String   @default("CONFIRMED")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@unique([sessionId, row, seat])
+}

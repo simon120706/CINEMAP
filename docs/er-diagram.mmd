@@ -1,0 +1,39 @@
+erDiagram
+    USER ||--o{ BOOKING : creates
+    SESSION ||--o{ BOOKING : contains
+    MOVIE ||--o{ SESSION : has
+    HALL ||--o{ SESSION : hosts
+
+    USER {
+        int id PK
+        string name
+        string email UK
+        string passwordHash
+        UserRole role
+    }
+    MOVIE {
+        int id PK
+        string title
+        int duration
+        string ageRating
+    }
+    HALL {
+        int id PK
+        string name
+        int capacity
+    }
+    SESSION {
+        int id PK
+        int movieId FK
+        int hallId FK
+        datetime startsAt
+        decimal price
+    }
+    BOOKING {
+        int id PK
+        int userId FK
+        int sessionId FK
+        int row
+        int seat
+        string status
+    }

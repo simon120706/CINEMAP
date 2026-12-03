@@ -102,7 +102,7 @@ Prisma ORM обеспечивает взаимодействие серверн�
 
 На диаграмме представлены таблицы, поля, типы данных, первичные ключи, внешние ключи и связи между сущностями.
 
-![CINEMAP Physical Database ER Diagram](docs/er-diagram.png)
+<img width="536" height="646" alt="Снимок экрана 2026-12-03 в 19 55 12" src="https://github.com/user-attachments/assets/f2f465a7-5155-45f3-9489-56dd10e720f2" />
 
 ### 5.1. Описание таблиц
 
